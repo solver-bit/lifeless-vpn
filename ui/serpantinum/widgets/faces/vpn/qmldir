@@ -1,0 +1,5 @@
+VpnWidgetBase 1.0 VpnWidgetBase.qml
+VpnWidgetCard 1.0 VpnWidgetCard.qml
+VpnWidgetCompact 1.0 VpnWidgetCompact.qml
+VpnWidgetOrb 1.0 VpnWidgetOrb.qml
+VpnWidgetTraffic 1.0 VpnWidgetTraffic.qml

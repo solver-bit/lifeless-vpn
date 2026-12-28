@@ -1,0 +1,138 @@
+.TH LIFELESS 1 "2026-11-16" "lifeless 0.2.0" "Руководство пользователя"
+.SH NAME
+lifeless \- клиент и сервер шифрованного туннеля Lifeless Protocol v2
+.SH SYNOPSIS
+.B lifeless
+.I команда
+.RI [ параметры ]
+.SH DESCRIPTION
+.B lifeless
+\- один бинарник с подкомандами для генерации профилей, запуска сервера,
+подключения клиента и проверки профиля.
+.PP
+Клиент
+.B connect
+поднимает локальный SOCKS5-прокси. Это не TUN-устройство и не системный VPN:
+приложения нужно отдельно настроить на использование SOCKS5 (обычно
+127.0.0.1:1080) с удалённым разрешением DNS.
+.PP
+Транспорт выбирается в профиле: по умолчанию TCP, при
+.B transport=quic
+используется QUIC (UDP): отдельный stream на каждый TCP-запрос и SOCKS5 UDP
+ASSOCIATE + QUIC DATAGRAM для UDP-датаграмм.
+.SH КОМАНДЫ
+.TP
+.B gen \-\-domain \fIДОМЕН\fR [\-\-port \fIПОРТ\fR] [\-\-dir \fIКАТАЛОГ\fR] [\-\-quic]
+Генерирует мастер-секрет, \fBserver.conf\fR, \fBclient.conf\fR,
+\fBclient.master\fR, \fBserver.key\fR и \fBnodes.db\fR. С \fB\-\-quic\fR
+дополнительно создаёт \fBquic-cert.pem\fR и \fBquic-key.pem\fR и профиль
+с \fBtransport=quic\fR. Домен резолвится сразу, в профиль записывается
+IP-адрес.
+.TP
+.B serve \-c \fIserver.conf\fR
+Запускает сервер. Рядом с конфигом должен лежать мастер-файл
+(\fBclient.master\fR, \fBmaster.key\fR или \fBserver.master\fR). Если в
+конфиге есть \fBquic:\fR, рядом также нужны \fBquic-cert.pem\fR и
+\fBquic-key.pem\fR.
+.TP
+.B connect \-c \fIПРОФИЛЬ\fR [\-\-socks \fIАДРЕС\fR] [\-\-api \fIАДРЕС\fR]
+Подключается к серверу и поднимает SOCKS5. По умолчанию SOCKS5 слушает
+127.0.0.1:1080, локальный HTTP API \- 127.0.0.1:9999. Профиль может быть
+файлом \fBclient.conf\fR, base64url-строкой или открытой строкой
+\fBlifeless://v2?...\fR.
+.TP
+.B check \-c \fIПРОФИЛЬ\fR
+Проверяет профиль: TCP-рукопожатие и подтверждение ключа либо QUIC-пиннинг
+сертификата и подтверждение ключа. При ошибке возвращает ненулевой код.
+.TP
+.B status [\-\-api \fIАДРЕС\fR]
+Печатает JSON от работающего клиента (по умолчанию
+http://127.0.0.1:9999/).
+.TP
+.B revoke [\-\-dir \fIКАТАЛОГ\fR]
+В версии 0.2.0 не выполняет реальную ротацию ключа: не используйте как
+механизм отзыва.
+.PP
+Параметры отдельных команд смотрите в
+.B lifeless \fIкоманда\fB \-\-help\fR.
+.SH ФАЙЛЫ
+.TP
+.B /usr/bin/lifeless
+Бинарник.
+.TP
+.B /usr/lib/systemd/user/lifeless-vpn.service
+User unit для QUIC-профиля \fB~/.config/lifeless-proto/client-quic.conf\fR.
+.TP
+.B /usr/lib/systemd/user/lifeless-vpn-tcp.service
+User unit для TCP-профиля \fB~/.config/lifeless-proto/client.conf\fR.
+.TP
+.B /etc/lifeless/*.example
+Примеры конфигов без реальных ключей. Это шаблоны, а не готовые профили.
+.TP
+.B ~/.config/lifeless-proto/client-quic.conf
+.TQ
+.B ~/.config/lifeless-proto/client.conf
+Рабочие профили пользователя. Содержат клиентский ключ, поэтому каталог
+должен иметь права 0700, а файлы \- 0600.
+.SH ПЕРВИЧНАЯ НАСТРОЙКА
+Получите на сервере файл \fBclient.conf\fR (его создаёт
+.B lifeless gen
+на VPS) и положите его в домашний каталог с правами 0600:
+.PP
+.nf
+.RS
+install \-d \-m700 ~/.config/lifeless-proto
+install \-m600 client.conf ~/.config/lifeless-proto/client-quic.conf
+lifeless check \-c ~/.config/lifeless-proto/client-quic.conf
+systemctl \-\-user daemon\-reload
+systemctl \-\-user enable \-\-now lifeless-vpn.service
+.RE
+.fi
+.PP
+Для TCP-профиля используйте имя \fBclient.conf\fR и юнит
+\fBlifeless-vpn-tcp.service\fR. Оба юнита слушают одни и те же порты,
+поэтому включайте только один. Файлы из \fB/etc/lifeless/*.example\fR —
+шаблоны без секретов, а не готовые профили.
+.SH ENVIRONMENT
+.TP
+.B RUST_LOG
+Уровень логов (\fBinfo\fR по умолчанию, \fBdebug\fR для отладки протокола).
+.SH ПРИМЕРЫ
+Проверить профиль перед запуском:
+.PP
+.nf
+.RS
+lifeless check \-c ~/.config/lifeless-proto/client-quic.conf
+.RE
+.fi
+.PP
+Запустить клиент вручную:
+.PP
+.nf
+.RS
+lifeless connect \-c ~/.config/lifeless-proto/client-quic.conf
+.RE
+.fi
+.PP
+Проверить трафик именно через SOCKS5 (обратите внимание на пустой
+\fB\-\-noproxy\fR; звёздочка отключает прокси и даёт ложный успех):
+.PP
+.nf
+.RS
+curl \-\-noproxy '' \-\-socks5-hostname 127.0.0.1:1080 https://example.com/
+.RE
+.fi
+.SH ЗАМЕЧАНИЯ
+Приложения, которые не умеют SOCKS5, через этот клиент автоматически не
+пойдут. Флаг \fB\-\-vpn\fR не создаёт TUN-устройство и не перехватывает
+системный трафик; для system-wide используйте deploy/tun (sing-box).
+UDP-релей (игры, VoIP) работает только в QUIC-профиле через SOCKS5 UDP
+ASSOCIATE и QUIC DATAGRAM; в TCP-fallback UDP не поддерживается.
+.PP
+Лимиты скорости, blacklist, мультиузловой failover и \fBrevoke\fR в версии
+0.2.0 заявлены в интерфейсе, но не реализованы.
+.SH СМ. ТАКЖЕ
+.BR systemctl (1),
+.BR journalctl (1),
+.BR curl (1),
+.BR systemd.exec (5)

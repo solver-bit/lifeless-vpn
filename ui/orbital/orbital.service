@@ -1,0 +1,16 @@
+[Unit]
+Description=ORBITAL — процедурный 3D-лаунчер рабочего стола
+Documentation=https://github.com/lifeless/orbital
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/qs -p %h/.local/share/orbital
+Restart=on-failure
+RestartSec=2
+Slice=session.slice
+Environment=QML_DISABLE_DISK_CACHE=0
+
+[Install]
+WantedBy=default.target

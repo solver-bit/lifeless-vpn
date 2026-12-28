@@ -1,0 +1,36 @@
+# Пример server.conf. Это шаблон: скопируйте его в /etc/lifeless/server.conf
+# и замените плейсхолдеры. Реальные ключи создаёт `lifeless gen` на сервере.
+# server.conf содержит клиентский ключ — держите его только на сервере (0600).
+
+listen: 0.0.0.0:443
+
+# QUIC включается раскомментированием строки quic: и наличием файлов
+# quic-cert.pem/quic-key.pem рядом с server.conf (их создаёт `lifeless gen --quic`).
+# Порт QUIC должен совпадать с addr в клиентском профиле (это UDP).
+# quic: 0.0.0.0:443
+#
+# UDP-релей (игры/VoIP) поверх QUIC DATAGRAM. `gen --quic` включает его сам.
+# udp: on
+# udp_allow_private: on   # только для локальных тестов, не на боевом сервере
+
+# Reality-like fallback для TCP (@tls): неопознанный TLS прозрачно уходит
+# на настоящий cover-сайт, а не получает SG/malformed.
+# fallback: www.microsoft.com:443
+# fallback_sni: www.microsoft.com
+# fallback_allow: www.microsoft.com
+
+obfs: @tls:sni=443,www.microsoft.com
+
+# Сервер использует только первую строку auth:. Ключ должен совпадать с
+# client_key из client.master (его выводит `lifeless gen`).
+auth: main,PASTE_64_HEX_CLIENT_KEY
+
+# Парсятся, но лимиты скорости в 0.2.0 не применяются.
+upmbps: 0
+downmbps: 0
+
+# Парсится, но маршрутизация/blacklist в 0.2.0 не применяются.
+# blacklist: example.com,*.example.org
+
+# Парсится, но на фактический SNI в ClientHello не влияет.
+# san: example.com

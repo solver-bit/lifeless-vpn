@@ -1,0 +1,66 @@
+{
+  "enabled": true,
+  "autostart": true,
+  "layout": {
+    "panelWidth": 600,
+    "planetDiameter": 268,
+    "centerOffsetX": 36,
+    "centerOffsetY": 18,
+    "bottomClearance": 118
+  },
+  "planet": {
+    "detail": 1.0,
+    "rotationSeconds": 210,
+    "atmosphere": 1.0,
+    "glow": 0.72
+  },
+  "orbits": [
+    {
+      "radius": 1.4,
+      "eccentricity": 0.1,
+      "inclination": 17,
+      "node": 16,
+      "speed": 0.085,
+      "phase": 0.55
+    },
+    {
+      "radius": 1.64,
+      "eccentricity": 0.16,
+      "inclination": -33,
+      "node": 61,
+      "speed": 0.062,
+      "phase": 2.4
+    },
+    {
+      "radius": 1.88,
+      "eccentricity": 0.07,
+      "inclination": 51,
+      "node": -22,
+      "speed": 0.046,
+      "phase": 4.15
+    }
+  ],
+  "satellites": {
+    "size": 40,
+    "iconSize": 21,
+    "applications": [
+      "firefox",
+      "kitty",
+      "org.gnome.Nautilus",
+      "code",
+      "discord",
+      "steam",
+      "org.telegram.desktop"
+    ],
+    "pageAllApps": true
+  },
+  "particles": {
+    "density": 1.0,
+    "opacity": 0.42
+  },
+  "motion": {
+    "intensity": 1.0,
+    "focusSpeedFactor": 0.45,
+    "systemYawOnFocus": 9.0
+  }
+}

@@ -1,0 +1,23 @@
+[Unit]
+Description=Lifeless TUN (sing-box front-end)
+After=network-online.target
+Wants=network-online.target
+# TUN — привилегированный системный слой; запускается helper'ом после
+# старта VPN-клиента, а не при загрузке сам по себе.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+ExecStartPre=/usr/local/sbin/lifeless-tun-ctl check
+ExecStart=/usr/local/bin/sing-box run -c /etc/lifeless-tun.json
+# Kill switch обеспечивает strict_route в sing-box-tun: он ставит
+# DROP-правила на границе TUN и не даёт трафику уйти мимо интерфейса.
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

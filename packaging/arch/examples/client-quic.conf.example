@@ -1,0 +1,1 @@
+lifeless://v2?v=2&tag=example-node&addr=203.0.113.10:443&obfs=%40tls%3Asni%3D443%2Cwww.microsoft.com&auth=PASTE_64_HEX_CLIENT_KEY&upmbps=0&downmbps=0&mode=1&transport=quic&certfp=PASTE_64_HEX_BLAKE3_CERT_FINGERPRINT

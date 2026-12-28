@@ -1,0 +1,29 @@
+# Сборка и артефакты
+/target/
+/dist/
+*.log
+
+# Локальные секреты и профили с ключами — НЕ коммитить
+**/client.master
+**/server.key
+**/server.conf
+**/client.conf
+**/client-quic.conf
+**/nodes.db
+**/quic-key.pem
+**/quic-cert.pem
+*.master
+
+# Исключения: шаблоны с заглушками можно
+!packaging/arch/examples/*.example
+
+# Windows-оболочка: промежуточные файлы сборки
+/deploy/windows/app/LifelessTray/bin/
+/deploy/windows/app/LifelessTray/obj/
+
+# Редакторы/ОС
+.DS_Store
+Thumbs.db
+
+# Зависимости
+node_modules/

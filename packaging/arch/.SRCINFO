@@ -1,0 +1,18 @@
+pkgbase = lifeless-vpn
+	pkgdesc = Client for the Lifeless obfuscated TCP/QUIC tunnel (SOCKS5)
+	pkgver = 0.2.0
+	pkgrel = 1
+	arch = x86_64
+	license = unknown
+	makedepends = rust
+	depends = glibc
+	depends = gcc-libs
+	options = !lto
+	options = !debug
+	backup = etc/lifeless/server.conf.example
+	backup = etc/lifeless/client-quic.conf.example
+	backup = etc/lifeless/client.conf.example
+	source = lifeless-vpn-0.2.0.tar.gz
+	sha256sums = 7d2651564294fe4b50b917e9b728a825d82410051b0df13cc89b892d91d0dea1
+
+pkgname = lifeless-vpn

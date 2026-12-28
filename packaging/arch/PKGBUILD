@@ -1,0 +1,59 @@
+# Maintainer: заполните перед публикацией в AUR: Имя <email>
+#
+# Пакет собирается из исходников этого дерева. Пока у проекта нет публичного
+# upstream-репозитория и релизных tar.gz, архив исходников создаёт mksrc.sh
+# (см. packaging/README.md). При появлении релиза замените source= на URL
+# tar.gz и обновите sha256sums (updpkgsums).
+
+pkgname=lifeless-vpn
+# Должен совпадать с version в Cargo.toml; mksrc.sh это проверяет.
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="Client for the Lifeless obfuscated TCP/QUIC tunnel (SOCKS5)"
+arch=('x86_64')
+# В репозитории нет LICENSE, поэтому не выдумываем лицензию.
+license=('unknown')
+depends=('glibc' 'gcc-libs')
+makedepends=('rust')
+backup=('etc/lifeless/server.conf.example'
+        'etc/lifeless/client-quic.conf.example'
+        'etc/lifeless/client.conf.example')
+# Cargo уже собирает release с fat LTO, а strip=symbols убирает отладочные
+# символы: LTO из makepkg.conf и отдельный -debug пакет здесь не нужны.
+options=('!lto' '!debug')
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('7d2651564294fe4b50b917e9b728a825d82410051b0df13cc89b892d91d0dea1')
+
+build() {
+    cd "$pkgname-$pkgver"
+    cargo build --release --locked
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    # Тесты идут в release-профиле, чтобы переиспользовать уже собранные
+    # зависимости. Профиль release содержит panic=abort, cargo сам включает
+    # unwind для тестового харнесса.
+    cargo test --release --locked
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+
+    install -Dm755 target/release/lifeless "$pkgdir/usr/bin/lifeless"
+
+    # systemd user units: QUIC и TCP-fallback. Одновременно их включать нельзя,
+    # оба слушают 127.0.0.1:1080 и 127.0.0.1:9999 (в юнитах есть Conflicts=).
+    install -Dm644 packaging/arch/lifeless-vpn.service \
+        "$pkgdir/usr/lib/systemd/user/lifeless-vpn.service"
+    install -Dm644 packaging/arch/lifeless-vpn-tcp.service \
+        "$pkgdir/usr/lib/systemd/user/lifeless-vpn-tcp.service"
+
+    install -Dm644 packaging/arch/lifeless.1 \
+        "$pkgdir/usr/share/man/man1/lifeless.1"
+
+    # Только примеры без секретов. Реальные профили — у пользователя
+    # в ~/.config/lifeless-proto/ с правами 0600.
+    install -d "$pkgdir/etc/lifeless"
+    install -m644 packaging/arch/examples/*.example "$pkgdir/etc/lifeless/"
+}

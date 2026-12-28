@@ -1,0 +1,27 @@
+[Unit]
+Description=Lifeless VPN client (QUIC transport, SOCKS5)
+Documentation=man:lifeless(1)
+After=network-online.target
+Wants=network-online.target
+Conflicts=lifeless-vpn-tcp.service
+
+[Service]
+Type=simple
+# Профиль создаётся из client.conf, который выдаёт `lifeless gen --quic`.
+# Путь совпадает с deploy/systemd и ожиданиями UI; права: 0600/0700.
+ExecStart=/usr/bin/lifeless connect -c %h/.config/lifeless-proto/client-quic.conf --socks 127.0.0.1:1080 --api 127.0.0.1:9999
+Restart=on-failure
+RestartSec=3
+Environment=RUST_LOG=info
+
+# Клиенту нужны только сеть и чтение профиля из домашнего каталога.
+# ProtectSystem/ProtectHome в user-менеджере недоступны без PrivateUsers,
+# поэтому здесь только ограничения, которые работают для user unit.
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,5 @@
+StackFace 1.0 StackFace.qml
+StackGame 1.0 StackGame.qml
+SnakeGame 1.0 SnakeGame.qml
+GameChooser 1.0 GameChooser.qml
+MinigameRoot 1.0 MinigameRoot.qml

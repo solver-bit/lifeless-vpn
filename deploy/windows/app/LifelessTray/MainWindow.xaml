@@ -1,0 +1,350 @@
+<Window x:Class="LifelessTray.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lifeless VPN"
+        Width="364" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
+        WindowStartupLocation="Manual"
+        FontFamily="{StaticResource UiFont}"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        KeyDown="Window_KeyDown"
+        Deactivated="Window_Deactivated">
+
+  <Window.Resources>
+
+    <Style TargetType="ToolTip">
+      <Setter Property="Background" Value="#222222"/>
+      <Setter Property="Foreground" Value="#EDEDED"/>
+      <Setter Property="BorderBrush" Value="#3A3A3A"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="Padding" Value="8,4"/>
+    </Style>
+
+    <!-- Иконка-кнопка в шапке (×) -->
+    <Style x:Key="IconButton" TargetType="Button">
+      <Setter Property="Width" Value="28"/>
+      <Setter Property="Height" Value="26"/>
+      <Setter Property="Foreground" Value="#8A8A8A"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd" CornerRadius="6" Background="{TemplateBinding Background}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-2,0,0"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="#242424"/>
+                <Setter Property="Foreground" Value="#F2F2F2"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="#2E2E2E"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Сегмент переключателя QUIC / TCP -->
+    <Style x:Key="SegRadio" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#787878"/>
+      <Setter Property="FontSize" Value="10.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="bd" CornerRadius="6" Padding="10,5" Background="Transparent">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="#C8C8C8"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="#2C2C2C"/>
+                <Setter Property="Foreground" Value="#F2F2F2"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Основная кнопка -->
+    <Style x:Key="PrimaryButton" TargetType="Button">
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Height" Value="44"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd" CornerRadius="10"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Opacity" Value="0.88"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="bd" Property="Opacity" Value="0.72"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="bd" Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Второстепенная кнопка -->
+    <Style x:Key="GhostButton" TargetType="Button">
+      <Setter Property="Foreground" Value="#B5B5B5"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Height" Value="30"/>
+      <Setter Property="Padding" Value="11,0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd" CornerRadius="8" Background="{TemplateBinding Background}"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="#202020"/>
+                <Setter Property="Foreground" Value="#F2F2F2"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="#2A2A2A"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.4"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Тумблер автозапуска -->
+    <Style x:Key="SwitchToggle" TargetType="ToggleButton">
+      <Setter Property="Width" Value="34"/>
+      <Setter Property="Height" Value="18"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ToggleButton">
+            <Border x:Name="track" CornerRadius="9" Background="#2A2A2A">
+              <Ellipse x:Name="knob" Width="12" Height="12" Fill="#8A8A8A"
+                       HorizontalAlignment="Left" VerticalAlignment="Center" Margin="3,0,0,0"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="track" Property="Background" Value="{StaticResource AccentBrush}"/>
+                <Setter TargetName="knob" Property="HorizontalAlignment" Value="Right"/>
+                <Setter TargetName="knob" Property="Margin" Value="0,0,3,0"/>
+                <Setter TargetName="knob" Property="Fill" Value="#FFFFFF"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Подпись метрики -->
+    <Style x:Key="MetricLabel" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#777777"/>
+      <Setter Property="FontSize" Value="9.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <!-- Значение метрики -->
+    <Style x:Key="MetricValue" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#F2F2F2"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontFamily" Value="{StaticResource MonoFont}"/>
+      <Setter Property="Margin" Value="0,4,0,0"/>
+    </Style>
+
+  </Window.Resources>
+
+  <!-- Внешний отступ оставлен под тень -->
+  <Border Margin="12" CornerRadius="14" Background="#141414"
+          BorderBrush="#2B2B2B" BorderThickness="1" Padding="18,14,18,16">
+    <Border.Effect>
+      <DropShadowEffect BlurRadius="26" ShadowDepth="6" Direction="270" Opacity="0.55" Color="#000000"/>
+    </Border.Effect>
+
+    <StackPanel>
+
+      <!-- Шапка -->
+      <Grid x:Name="Header" Background="Transparent" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Image Source="pack://application:,,,/Assets/lifeless.png" Width="22" Height="22"
+                 RenderOptions.BitmapScalingMode="HighQuality"/>
+          <TextBlock Text="LIFELESS" Foreground="#F2F2F2" FontSize="14" FontWeight="Bold"
+                     VerticalAlignment="Center" Margin="9,0,0,0"/>
+          <Border Background="#1F1F1F" CornerRadius="4" Padding="5,1,5,2" Margin="8,1,0,0"
+                  VerticalAlignment="Center">
+            <TextBlock Text="VPN" FontSize="9" FontWeight="SemiBold" Foreground="#8A8A8A"/>
+          </Border>
+        </StackPanel>
+        <Button x:Name="CloseButton" Style="{StaticResource IconButton}" Content="×"
+                HorizontalAlignment="Right" VerticalAlignment="Center"
+                ToolTip="Скрыть в трей" Click="Hide_Click"/>
+      </Grid>
+
+      <!-- Статус и транспорт -->
+      <Grid Margin="0,16,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="#5C5C5C"
+                   VerticalAlignment="Center" Margin="0,1,8,0"/>
+          <StackPanel>
+            <TextBlock x:Name="StatusText" Text="ОТКЛЮЧЕНО" FontSize="15" FontWeight="SemiBold"
+                       Foreground="#F2F2F2"/>
+            <TextBlock x:Name="ServerText" Text="—" FontSize="11" Foreground="#7A7A7A"
+                       Margin="0,2,0,0"/>
+          </StackPanel>
+        </StackPanel>
+
+        <Border Grid.Column="1" Background="#1A1A1A" CornerRadius="8" Padding="2"
+                VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal">
+            <RadioButton x:Name="QuicRadio" Content="QUIC" Style="{StaticResource SegRadio}"
+                         GroupName="Transport" Checked="Transport_Checked"/>
+            <RadioButton x:Name="TcpRadio" Content="TCP" Style="{StaticResource SegRadio}"
+                         GroupName="Transport" Checked="Transport_Checked"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- Метрики -->
+      <Border x:Name="MetricsCard" CornerRadius="10" Background="#1A1A1A"
+              BorderBrush="#262626" BorderThickness="1" Padding="14,11,14,12" Margin="0,14,0,0">
+        <StackPanel>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+              <TextBlock Text="PING" Style="{StaticResource MetricLabel}"/>
+              <TextBlock x:Name="PingValue" Text="—" Style="{StaticResource MetricValue}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+              <TextBlock Text="КАНАЛЫ" Style="{StaticResource MetricLabel}"/>
+              <TextBlock x:Name="ChannelsValue" Text="—" Style="{StaticResource MetricValue}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <TextBlock Text="ПОТОКИ" Style="{StaticResource MetricLabel}"/>
+              <TextBlock x:Name="StreamsValue" Text="—" Style="{StaticResource MetricValue}"/>
+            </StackPanel>
+          </Grid>
+
+          <Border Height="1" Background="#252525" Margin="0,11,0,10"/>
+
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+              <TextBlock Text="СКОРОСТЬ" Style="{StaticResource MetricLabel}"/>
+              <TextBlock x:Name="SpeedDownValue" Text="↓ —" Style="{StaticResource MetricValue}"
+                         FontSize="12.5" Margin="0,4,0,0"/>
+              <TextBlock x:Name="SpeedUpValue" Text="↑ —" Style="{StaticResource MetricValue}"
+                         FontSize="12.5" Margin="0,2,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+              <TextBlock Text="ТРАФИК" Style="{StaticResource MetricLabel}"/>
+              <TextBlock x:Name="TrafficDownValue" Text="↓ —" Style="{StaticResource MetricValue}"
+                         FontSize="12.5" Margin="0,4,0,0"/>
+              <TextBlock x:Name="TrafficUpValue" Text="↑ —" Style="{StaticResource MetricValue}"
+                         FontSize="12.5" Margin="0,2,0,0"/>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- Сообщение / ошибка -->
+      <TextBlock x:Name="MessageText" Text="" FontSize="11" Foreground="#8A8A8A"
+                 TextWrapping="Wrap" Margin="2,10,2,0" Visibility="Collapsed"/>
+
+      <!-- Главная кнопка -->
+      <Button x:Name="PrimaryButton" Content="ПОДКЛЮЧИТЬСЯ" Style="{StaticResource PrimaryButton}"
+              Margin="0,14,0,0" Click="Primary_Click"/>
+
+      <!-- Вторичные действия -->
+      <Grid Margin="0,8,0,0">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="-6,0,0,0">
+          <Button x:Name="CheckButton" Content="ПРОВЕРИТЬ" Style="{StaticResource GhostButton}"
+                  Click="Check_Click"/>
+          <Button x:Name="LogsButton" Content="ЛОГИ" Style="{StaticResource GhostButton}"
+                  Click="Logs_Click"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <TextBlock Text="АВТОЗАПУСК" Style="{StaticResource MetricLabel}" VerticalAlignment="Center"
+                     Margin="0,0,8,0"/>
+          <ToggleButton x:Name="AutoStartToggle" Style="{StaticResource SwitchToggle}"
+                        ToolTip="Запускать Lifeless при входе в Windows"
+                        Click="AutoStart_Click"/>
+        </StackPanel>
+      </Grid>
+
+      <!-- Журнал -->
+      <Border x:Name="LogsPanel" Visibility="Collapsed" CornerRadius="8" Background="#0E0E0E"
+              BorderBrush="#242424" BorderThickness="1" Margin="0,10,0,0">
+        <StackPanel>
+          <Grid Margin="12,8,8,4">
+            <TextBlock Text="ЖУРНАЛ" Style="{StaticResource MetricLabel}" VerticalAlignment="Center"/>
+            <Button Content="ОТКРЫТЬ ПАПКУ" Style="{StaticResource GhostButton}" Height="24"
+                    FontSize="9.5" Padding="8,0" HorizontalAlignment="Right" Click="OpenLogsFolder_Click"/>
+          </Grid>
+          <TextBox x:Name="LogBox" IsReadOnly="True" IsReadOnlyCaretVisible="False"
+                   Background="Transparent" Foreground="#A8A8A8" BorderThickness="0"
+                   FontFamily="{StaticResource MonoFont}" FontSize="10.5"
+                   Padding="12,0,10,10" Height="150"
+                   VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                   TextWrapping="NoWrap" SelectionBrush="#3A3A3A" FocusVisualStyle="{x:Null}"/>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </Border>
+</Window>

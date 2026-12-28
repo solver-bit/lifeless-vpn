@@ -1,0 +1,65 @@
+-rw-r--r-- 1 solver solver    108 июн 16  2021 /home/solver/.local/share/Steam/steamapps/common/Red Dead Redemption 2/lml.ini
+-rw-r--r-- 1 solver solver 879104 мар 11  2023 /home/solver/.local/share/Steam/steamapps/common/Red Dead Redemption 2/vfs.asi
+
+/home/solver/.local/share/Steam/steamapps/common/Red Dead Redemption 2/:
+итого 82291616
+drwxr-xr-x  6 solver solver       4096 дек  6 03:33 .
+drwxr-xr-x 15 solver solver       4096 дек  5 23:21 ..
+drwxr-xr-x  2 solver solver       4096 дек  6 02:27 12on7
+-rwxr-xr-x  1 solver solver     175600 дек  5 23:22 amd_ags_x64.dll
+-rwxr-xr-x  1 solver solver 4156570401 дек  5 23:29 anim_0.rpf
+-rwxr-xr-x  1 solver solver    3164623 дек  6 01:23 appdata0_update.rpf
+-rw-r--r--  1 solver solver        146 дек  6 03:32 asiloader.log
+-rwxr-xr-x  1 solver solver     390640 дек  6 01:23 bink2w64.dll
+-rwxr-xr-x  1 solver solver    8445425 дек  5 23:29 common_0.rpf
+-rwxr-xr-x  1 solver solver  287467561 дек  5 23:29 data_0.rpf
+-rw-r--r--  1 solver solver     254464 дек  6 03:10 dinput8.dll
+-rwxr-xr-x  1 solver solver    1459272 дек  5 23:29 dxilconv7.dll
+-rwxr-xr-x  1 solver solver    2932208 дек  5 23:29 ffx_fsr2_api_dx12_x64.dll
+-rwxr-xr-x  1 solver solver    2398704 дек  5 23:29 ffx_fsr2_api_vk_x64.dll
+-rwxr-xr-x  1 solver solver      51184 дек  5 23:29 ffx_fsr2_api_x64.dll
+-rw-r--r--  1 solver solver     427008 дек  6 03:10 GunTricks.asi
+-rw-r--r--  1 solver solver        270 дек  6 03:10 GunTricks.ini
+-rwxr-xr-x  1 solver solver 1032863429 дек  6 01:23 hd_0.rpf
+-rwxr-xr-x  1 solver solver        832 дек  6 02:26 installscript_sdk.vdf
+-rwxr-xr-x  1 solver solver        746 дек  5 23:22 installscript.vdf
+-rwxr-xr-x  1 solver solver  345491054 дек  5 23:31 levels_0.rpf
+-rwxr-xr-x  1 solver solver 8527381965 дек  6 01:12 levels_1.rpf
+-rwxr-xr-x  1 solver solver 8537129694 дек  6 01:12 levels_2.rpf
+-rwxr-xr-x  1 solver solver 8547713634 дек  6 01:12 levels_3.rpf
+-rwxr-xr-x  1 solver solver 8539435686 дек  6 00:23 levels_4.rpf
+-rwxr-xr-x  1 solver solver 8537629034 дек  6 00:36 levels_5.rpf
+-rwxr-xr-x  1 solver solver 8499373946 дек  6 00:49 levels_6.rpf
+-rwxr-xr-x  1 solver solver 7069735505 дек  6 01:00 levels_7.rpf
+drwxr-xr-x  6 solver solver       4096 дек 16  2021 lml
+-rw-r--r--  1 solver solver        108 июн 16  2021 lml.ini
+-rw-r--r--  1 solver solver     253440 июн 16  2021 ModManager.Core.dll
+-rw-r--r--  1 solver solver       5120 мая 18  2019 ModManager.NativeInterop.dll
+-rwxr-xr-x  1 solver solver 2084356526 дек  6 01:04 movies_0.rpf
+-rw-r--r--  1 solver solver     803840 апр 30  2019 NLog.dll
+-rwxr-xr-x  1 solver solver      48952 дек  6 01:04 NvLowLatencyVk.dll
+-rwxr-xr-x  1 solver solver   14445424 дек  6 01:04 nvngx_dlss.dll
+-rwxr-xr-x  1 solver solver     945648 дек  6 01:04 oo2core_5_win64.dll
+-rwxr-xr-x  1 solver solver 1018142190 дек  6 01:05 packs_0.rpf
+-rwxr-xr-x  1 solver solver 4328447109 дек  6 01:11 packs_1.rpf
+-rw-r--r--  1 solver solver          0 авг 18  2019 _PLACE ALL THIS IN THE GAME ROOT
+-rwxr-xr-x  1 solver solver     507888 дек  6 01:23 PlayRDR2.exe
+-rwxr-xr-x  1 solver solver   89562608 дек  6 01:23 RDR2.exe
+drwxr-xr-x  2 solver solver       4096 дек  6 02:27 Redistributables
+-rwxr-xr-x  1 solver solver  370039418 дек  6 01:12 rowpack_0.rpf
+-rw-r--r--  1 solver solver        237 дек  6 03:32 ScriptHookConfig.ini
+-rw-r--r--  1 solver solver    4675072 дек  6 03:10 ScriptHookRDR2.dll
+-rw-r--r--  1 solver solver       1209 дек  6 03:33 ScriptHookRDR2.log
+-rwxr-xr-x  1 solver solver  233921358 дек  6 01:24 shaders_x64.rpf
+-rwxr-xr-x  1 solver solver     239904 дек  6 01:12 steam_api64.dll
+-rwxr-xr-x  1 solver solver 3280046696 дек  6 01:18 textures_0.rpf
+-rwxr-xr-x  1 solver solver 3605039412 дек  6 01:23 textures_1.rpf
+-rwxr-xr-x  1 solver solver       1536 дек  6 01:24 title.rgl
+-rwxr-xr-x  1 solver solver 2833741450 дек  6 01:28 update_1.rpf
+-rwxr-xr-x  1 solver solver  152046254 дек  6 01:28 update_2.rpf
+-rwxr-xr-x  1 solver solver  132374684 дек  6 01:28 update_3.rpf
+-rwxr-xr-x  1 solver solver 2015028563 дек  6 01:31 update_4.rpf
+-rw-r--r--  1 solver solver     879104 мар 11  2023 vfs.asi
+-rw-r--r--  1 solver solver     345600 дек  6 03:10 WeaponFlourishes.asi
+-rw-r--r--  1 solver solver       3198 дек  6 03:10 WeaponFlourishes.ini
+drwxr-xr-x  6 solver solver       4096 дек  6 02:27 x64

@@ -1,0 +1,19 @@
+[Unit]
+Description=Lifeless VPN client (QUIC)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStartPre=-/usr/bin/sudo -n /usr/local/sbin/lifeless-tun-ctl prestart
+ExecStart=%h/.local/bin/lifeless connect -c %h/.config/lifeless-proto/client-quic.conf --socks 127.0.0.1:1080 --api 127.0.0.1:9999
+ExecStartPost=-/usr/bin/sudo -n /usr/local/sbin/lifeless-tun-ctl start
+Restart=on-failure
+RestartSec=3
+ExecStopPost=-/usr/bin/sudo -n /usr/local/sbin/lifeless-tun-ctl stop
+Environment=RUST_LOG=info
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

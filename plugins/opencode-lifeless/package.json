@@ -1,0 +1,35 @@
+{
+  "name": "opencode-lifeless",
+  "version": "0.2.0",
+  "description": "OpenCode tools and desktop panel for the Lifeless VPN: status, doctor, profiles, logs and guarded control",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./gui-experimental": "./dist/gui-experimental.cjs"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md",
+    "install.sh",
+    "preview.png",
+    "cava-dock.png",
+    "cava-settings.png",
+    "cava-header.png"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.gui.json",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "solid-js": "^1.9.19",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vite-plugin-solid": "^2.11.16"
+  }
+}
